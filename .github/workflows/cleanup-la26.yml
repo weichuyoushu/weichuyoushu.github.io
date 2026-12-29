@@ -1,0 +1,30 @@
+name: Remove unused linear algebra screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup-la26.yml']
+permissions:
+  contents: write
+jobs:
+  clean:
+    if: github.event.before == '33a28d3eded06926e613260f81aa2da774898642'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify unchanged site and remove exactly 73 unused images
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 线性代数A2026.html)" = c9db7faac75be79ef527680fbb8e06d3d69d918a
+          python3 - <<'PY'
+          from pathlib import Path
+          for page in Path('.').glob('*.html'):
+              data = page.read_bytes().lower()
+              assert b'la26-img' not in data and b'.webp' not in data
+          for i in range(1,11):
+              assert Path(f'linear-algebra-a/la26-doc{i:02}.pdf').is_file()
+          PY
+          git rm -- linear-algebra-a/la26-img{01..73}.webp
+          test "$(git diff --cached --name-only | wc -l)" -eq 73
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Remove 73 obsolete WebP screenshots after formula conversion'
+          git push origin HEAD:main
