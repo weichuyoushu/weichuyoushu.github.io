@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   organize:
-    if: github.event.before == 'dc5fcc28310c06444a7c0e6733af4fd5a3b65087'
+    if: github.event.before == '372efbc65da4c6240bd9b3f626f88bbf52a6c0b1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
