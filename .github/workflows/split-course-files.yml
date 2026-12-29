@@ -1,0 +1,53 @@
+name: Externalize course downloads once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/split-course-files.yml']
+permissions:
+  contents: write
+jobs:
+  split:
+    if: github.event.before == '788eac975a7f19f0cdde18e247df7e7c31a2fc3b'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re,json,base64,zipfile,io,hashlib
+          from pathlib import Path
+          def sha(b):return hashlib.sha1(('blob %d\0'%len(b)).encode()+b).hexdigest()
+          for name,folder,n,goal in [('高数1A2026.html','calculus-a1',19,'e05a6dac94c755aecdb1aa8f8fe9f1b65dbf2d09'),('概率统计A2026.html','probability-a',15,'b2243c5f33ddbcc265ce0a0ff8f6b1afe8789813')]:
+              p=Path(name)
+              s=p.read_text()
+              data={k:base64.b64decode(v,validate=True) for k,v in re.findall(r'id="pdf-(\w+)" href="data:application/pdf;base64,([^"]+)"',s)}
+              assert len(data)==n and all(x.startswith(b'%PDF-') for x in data.values())
+              parts=json.JSONDecoder().raw_decode(s.split('const pieces=')[1])[0]
+              z=b''.join(base64.b64decode(v) if isinstance(v,str) else data[v[0]] for v in parts)
+              with zipfile.ZipFile(io.BytesIO(z)) as archive:
+                  assert not archive.testzip()
+                  members={sha(archive.read(x)) for x in archive.namelist()}
+                  assert all(sha(b) in members for b in data.values())
+              target=Path(folder)
+              target.mkdir()
+              refs={}
+              for k,b in data.items():
+                  f=target/(k+'.pdf')
+                  f.write_bytes(b)
+                  refs[k]=str(f)
+              f=target/'all.zip'
+              f.write_bytes(z)
+              refs['all']=str(f)
+              s=re.sub(r'<script>\s*const (?:catalog|pieces)=.*?</script>', '', s, count=1,flags=re.S)
+              s=re.sub(r'<div id="pdfList">.*?</div>', '',s,count=1,flags=re.S)
+              s=re.sub(r'<p id="file-hint".*?</p>', '',s,count=1,flags=re.S)
+              s=s.replace('id="files-panel" hidden','id="files-panel"')
+              def link(m):return m[0].replace('href="#library"','href="'+refs[m[1]]+'"')
+              s,total=re.subn(r'<a [^>]*data-doc="([^"]+)"[^>]*>',link,s)
+              assert total==n*2+1 and sha(s.encode())==goal
+              p.write_text(s)
+          PY
+          git add -- calculus-a1 probability-a 高数1A2026.html 概率统计A2026.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '按课程拆分 34 份 PDF 和两份原始资料包，保留查看与下载入口'
+          git push origin HEAD:main
