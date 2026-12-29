@@ -1,0 +1,42 @@
+name: Organize linear algebra A materials
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/organize-la26.yml']
+permissions:
+  contents: write
+jobs:
+  organize:
+    if: github.event.before == 'dc5fcc28310c06444a7c0e6733af4fd5a3b65087'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check, move and relink 83 course assets together
+        shell: bash
+        run: |
+          set -euo pipefail
+          course='线性代数A2026.html'
+          folder=linear-algebra-a
+          files=(la26-doc{01..10}.pdf la26-img{01..73}.webp)
+          test ! -e "$folder"
+          for file in "${files[@]}"; do test -s "$file"; done
+          mkdir "$folder"
+          git mv -- "${files[@]}" "$folder/"
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path('线性代数A2026.html')
+          text = page.read_bytes()
+          for i in range(1,11):
+              name = f'la26-doc{i:02}.pdf'
+              new = 'linear-algebra-a/' + name
+              assert Path(new).is_file()
+              old = f'href="{name}"'.encode()
+              assert text.count(old) == 1
+              text = text.replace(old, f'href="{new}"'.encode())
+          assert text.count(b'linear-algebra-a/la26-doc') == 10
+          assert b'"la26-' not in text
+          page.write_bytes(text)
+          PY
+          git add -- "$course"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Organize linear algebra A PDFs and images and update all download links'
+          git push origin HEAD:main
