@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eef6ff"><title>数学实验室 · Bourbaki · 惟楚有数</title>
+<style>
+:root{--blue:#1655c9;--navy:#102b49;--mute:#4b647e;--rule:#cedeeb;--warm:#b84b24;--body:#f2f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--body);color:var(--navy);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer}button{background:none;border:none;padding:0}a{color:inherit;text-decoration:none}
+button:hover,a:hover{color:var(--blue)}:focus-visible{outline:3px solid #ee8a52;outline-offset:3px}
+p,h1,h2,h3,h4,figure{margin:0}.wrap{width:min(1180px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--rule)}
+.top,.brand,.line,.right,.legend,.next,.course,.choices,.caption,.buttons,.pick{display:flex;align-items:center}
+.top{justify-content:space-between;min-height:60px;gap:16px;font-size:14px;font-weight:650}
+.brand{gap:10px;font-size:18px}.brand svg{width:35px;height:35px}.brand b{font-weight:650;letter-spacing:.04em}.brand span{font-size:14px;color:var(--mute);font-weight:500}.right{gap:25px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(119deg,#f5fbff 15%,#e6f2ff 60%,#c7ddf8)}
+.hero .wrap{position:relative;padding:29px 0 34px}.hero svg{position:absolute;right:-6%;height:100%;max-width:78%;bottom:0;z-index:-1;overflow:visible}
+.kicker,.mark{display:flex;align-items:center;gap:10px;color:var(--blue);font:bold 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.11em}.kicker:before,.tag:before{content:"";width:26px;height:2px;background:currentColor}
+h1{font-size:clamp(38px,4.1vw,58px);letter-spacing:.055em;line-height:1.3;margin:6px 0;font-weight:830}.hero p{font-size:16px;color:#365673}
+nav{background:white;box-shadow:0 3px 14px #11365e05;border-block:1px solid var(--rule)}
+.course{gap:38px}.course a{position:relative;font-size:17px;font-weight:650;color:var(--mute);padding:15px 0 13px}.course small{font-size:12px;margin-left:9px;font-variant-numeric:tabular-nums;color:#7088a0}
+.course a[aria-current]{color:var(--blue)}.course a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor}
+.choices{gap:9px;padding:17px 0;flex-wrap:wrap}.choices a{display:flex;gap:10px;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:7px;color:#314e67;font-size:15px;font-weight:560;flex:1;padding:9px 6px;background:white}
+.choices b{font:600 12px/1.6 ui-monospace,Menlo,monospace;color:#617b95}
+.choices a[aria-current]{color:#fff;background:#184fb0;border-color:#184fb0;box-shadow:0 4px 8px #1552b61b}.choices a[aria-current] b{color:#c9ddff}
+.choices a:hover{border-color:var(--blue)}
+.lab,.notes,.next{background:white;border:1px solid var(--rule);border-radius:13px;box-shadow:0 6px 21px #173c6206}
+.lab{overflow:hidden}.labHead{display:flex;gap:20px;justify-content:space-between;align-items:center;padding:21px 26px 17px}
+h2{font-size:clamp(23px,2.1vw,30px);line-height:1.4;letter-spacing:.025em}h3{font-size:21px;line-height:1.55;letter-spacing:.025em}
+.labHead p{margin-top:5px;color:var(--mute);font-size:15px}.mark{align-self:start;white-space:nowrap;margin-top:6px}
+.line{align-items:stretch;border-top:1px solid var(--rule)}
+figure{width:65%;display:flex;flex-direction:column;background:#fbfdff}
+#chart{display:block;width:100%;height:clamp(285px,26vw,355px);flex:auto;min-height:0}
+.legend{gap:7px 20px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#405d75;padding:9px 12px 12px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{display:inline-block;width:12px;height:4px;border-radius:1px}
+.panel{width:35%;padding:19px 23px 22px;border-left:1px solid var(--rule);background:white;display:flex;flex-direction:column}
+.caption{font-size:15px;justify-content:space-between;margin-bottom:6px}.caption button{font-size:14px;color:var(--blue);padding:5px 2px}
+#sliders{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px}
+.field{display:block;font-size:14px;color:#405c78}.field>span{display:flex;justify-content:space-between;align-items:center;gap:8px}.field output{font-weight:700;color:#134997;font-variant-numeric:tabular-nums;font-size:16px}
+input[type=range]{accent-color:var(--blue);display:block;width:100%;height:26px;margin:1px 0;cursor:pointer}
+.pick,.buttons{gap:6px;flex-wrap:wrap}.pick button,.buttons button{min-height:39px;font-size:14px;border:1px solid #c1d1e2;padding:5px 9px;border-radius:6px;font-weight:600;color:#21436b;flex:1}
+.pick button[aria-pressed=true]{color:#174fba;background:#ecf4ff;border-color:#5a90d8}
+.buttons:not(:empty){margin-top:13px}.buttons button{background:#1956bf;color:white;border-color:#1956bf;font-size:15px;min-height:42px}.buttons button:hover{background:#0e40a2}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);background:#f5f9fe;padding:15px 0}
+.metrics div{padding:0 26px;min-width:0}.metrics div+div{border-left:1px solid #d2e1f0}.metrics span{display:block;color:#47647e;font-size:14px}
+.metrics strong{font-size:clamp(19px,2vw,26px);color:#194d93;font-variant-numeric:tabular-nums;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.metrics div:last-child strong{color:#a74720}
+#readout{padding:15px 26px;line-height:1.8;font-size:15px}#readout b{color:#a74720;margin-right:12px}
+.explain{display:grid;grid-template-columns:1.15fr 1fr;gap:17px;margin:17px 0}
+.notes{padding:24px 26px;min-width:0}.notes p{margin-top:12px;line-height:1.9;overflow-wrap:anywhere;color:#28445e}
+.tag{display:flex;align-items:center;color:var(--blue);gap:9px;font-size:13px;font-weight:700;letter-spacing:.09em;margin-bottom:7px}
+.notes:last-child .tag{color:#ab4723}.next{display:flex;justify-content:space-between;gap:12px;padding:12px 20px}
+.next a{font-weight:600;font-size:15px;color:var(--blue);padding:6px 0}.next a:last-child{text-align:right}
+.eq{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;padding:3px 1px;color:#152d47;line-height:1.5}
+.eq math{font-size:1.14em;font-family:"STIX Two Math","Cambria Math","STIXGeneral","Times New Roman",serif}
+footer{padding:25px 0 35px;color:var(--mute);font-size:14px}footer a{text-decoration:underline;text-underline-offset:4px}
+.foot{display:flex;gap:6px 20px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:960px){
+ .hero svg{right:-16%}.choices a{font-size:14px;gap:5px}.panel{padding:15px 18px;width:39%}figure{width:61%}
+ .notes{padding:19px}.labHead{padding:18px 21px 15px}.metrics div{padding:0 20px}.mark{display:none}.hero p{font-size:14px}
+}
+@media(max-width:760px){
+ .wrap{width:94%}.top{min-height:50px;gap:8px;font-size:13px}.brand{font-size:16px;gap:6px}.brand svg{width:29px}.brand span,.right a:last-child,.course small{display:none}
+ .hero .wrap{padding:22px 0 56px}.hero svg{right:-12%;height:auto;width:490px;max-width:94%}
+ .hero p{font-size:13px;width:54%;line-height:1.55}.hero svg{opacity:.97}h1{font-size:35px}.kicker{font-size:10px}
+ .course{gap:0;justify-content:space-between}.course a{font-size:clamp(12px,3.45vw,16px);padding:13px 0}
+ .choices{gap:6px;padding:11px 0;display:grid;grid-template-columns:repeat(6,1fr)}
+ .choices a{grid-column:span 2;padding:8px 1px;font-size:clamp(12px,3.35vw,15px);min-height:40px;white-space:nowrap}.choices a:nth-last-child(-n+2){grid-column:span 3}
+ .choices b{display:none}.line,.explain{display:block}.panel,figure{width:100%}
+ .labHead,.panel,.notes{padding:14px 16px}.labHead p{font-size:14px}.panel{border-left:0;border-top:1px solid var(--rule)}
+ #chart{height:clamp(238px,67vw,310px);flex:none}.legend{padding:5px 9px 10px;font-size:12px;column-gap:12px}
+ .caption{margin:0 0 3px}.field{font-size:14px}.field output{font-size:15px}#sliders{gap:6px}input[type=range]{height:28px}
+ .metrics{padding:10px 0}.metrics div{padding:0 6px;text-align:center}.metrics span{font-size:clamp(11px,2.95vw,14px)}.metrics strong{font-size:clamp(14px,3.9vw,20px)}
+ #readout{padding:12px 16px;font-size:14px}.notes{margin:11px 0}.notes h3{font-size:19px}.notes p{font-size:15px}.explain{margin:11px 0}.next{padding:9px 12px}.next a{font-size:14px}
+}
+@media(max-width:460px){.hero wbr{display:block}.hero .wrap{padding:18px 0 22px}.hero svg{right:-8%;width:87%;bottom:-1px}.hero p{width:45%;font-size:12.5px}.hero .kicker{font-size:9px}.hero h1{font-size:31px}.hero svg{mask-image:linear-gradient(90deg,transparent,#000 41%)}}
+@media(max-width:355px){.labHead,.panel,.notes{padding:12px}.hero p{font-size:12px}.hero svg{width:96%}.pick button{font-size:13px;padding:4px}.metrics div{padding:0 3px}.course a{font-size:12px}h2{font-size:20px}}
+@media print{header,nav,.choices,.panel,.next{display:none}.line,.explain{display:block}figure{width:100%}#chart{height:340px}.notes{break-inside:avoid}.hero .wrap{padding:8px 0}.hero svg{display:none}}
+</style></head>
+<body>
+<header><div class="wrap top"><a href="index.html#bourbaki" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#164ab1" d="M20 1 38 11 20 21 2 11Z"/><path fill="#3986db" d="m2 14 16 9v16L2 30Z"/><path fill="#133d7d" d="m38 14-16 9v16l16-9Z"/><path fill="#f18146" d="m20 7 7 4-7 4-7-4z"/></svg><b>惟楚有数</b><span> /　Bourbaki</span></a><div class="right"><a href="index.html#bourbaki">← 返回 Bourbaki</a><a href="linear-applications.html">高等代数的工程应用 ↗</a></div></div></header>
+<div class="hero"><div class="wrap">
+<div class="kicker">BOURBAKI　 /　 MATH LAB</div><h1>数学实验室</h1>
+<p>从一条曲线到一座城市，<wbr>探索数学如何走进实践。</p>
+<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffab63"/><stop offset="1" stop-color="#ffe3bf"/></linearGradient>
+<linearGradient id="water" x2="0.7" y2="0"><stop stop-color="#a9cbef" stop-opacity="0"/><stop offset=".53" stop-color="#9bc3e8"/><stop offset="1" stop-color="#528ac9"/></linearGradient>
+<linearGradient id="steel" x2="1" y2="1"><stop stop-color="#2168b5"/><stop offset="1" stop-color="#153e84"/></linearGradient>
+<pattern id="glass" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="6" fill="#b7ddff" opacity=".56"/></pattern>
+<pattern id="mesh" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" fill="none" stroke="#518cc7" stroke-width="1" opacity=".24"/></pattern>
+</defs>
+<path fill="url(#mesh)" d="M140 0H750V190H140Z"/>
+<circle cx="448" cy="100" r="77" fill="url(#sun)"/><circle cx="448" cy="100" r="89" stroke="#ffb56c" fill="none" stroke-dasharray="2 6"/>
+<g stroke="white" stroke-width="2" opacity=".8"><path d="M260 48h170m-4 11h89M312 89h148m58-8h168m-97-32h110M136 95h150"/></g><path fill="#8ab4df" opacity=".55" d="M205 171V85h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M235 171V97h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M265 171V63h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M295 171V112h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M325 171V58h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M355 171V108h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M385 171V72h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M415 171V86h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M445 171V96h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M475 171V64h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M505 171V112h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M535 171V57h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M565 171V108h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M595 171V71h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M625 171V88h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M655 171V94h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M685 171V65h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M715 171V111h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M745 171V57h28V171Z"/><path fill="#8ab4df" opacity=".55" d="M775 171V109h28V171Z"/><path fill="url(#steel)" d="M247 171V126l33 -8V171Z"/><path fill="#5799d2" d="M280 118l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M249 128l29 -7V171h-29Z"/><path stroke="#ffe2ae" stroke-width="2" d="M247 126l33 -8"/><path fill="url(#steel)" d="M288 171V98l20 -8V171Z"/><path fill="#5799d2" d="M308 90l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M290 100l16 -7V171h-16Z"/><path stroke="#ffe2ae" stroke-width="2" d="M288 98l20 -8"/><path fill="url(#steel)" d="M327 171V76l37 -8V171Z"/><path fill="#5799d2" d="M364 68l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M329 78l33 -7V171h-33Z"/><path stroke="#ffe2ae" stroke-width="2" d="M327 76l37 -8"/><path fill="url(#steel)" d="M369 171V120l16 -8V171Z"/><path fill="#5799d2" d="M385 112l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M371 122l12 -7V171h-12Z"/><path stroke="#ffe2ae" stroke-width="2" d="M369 120l16 -8"/><path fill="url(#steel)" d="M411 171V99l23 -8V171Z"/><path fill="#5799d2" d="M434 91l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M413 101l19 -7V171h-19Z"/><path stroke="#ffe2ae" stroke-width="2" d="M411 99l23 -8"/><path fill="url(#steel)" d="M481 171V122l27 -8V171Z"/><path fill="#5799d2" d="M508 114l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M483 124l23 -7V171h-23Z"/><path stroke="#ffe2ae" stroke-width="2" d="M481 122l27 -8"/><path fill="url(#steel)" d="M526 171V77l24 -8V171Z"/><path fill="#5799d2" d="M550 69l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M528 79l20 -7V171h-20Z"/><path stroke="#ffe2ae" stroke-width="2" d="M526 77l24 -8"/><path fill="url(#steel)" d="M562 171V92l27 -8V171Z"/><path fill="#5799d2" d="M589 84l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M564 94l23 -7V171h-23Z"/><path stroke="#ffe2ae" stroke-width="2" d="M562 92l27 -8"/><path fill="url(#steel)" d="M607 171V38l32 -8V171Z"/><path fill="#5799d2" d="M639 30l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M609 40l28 -7V171h-28Z"/><path stroke="#ffe2ae" stroke-width="2" d="M607 38l32 -8"/><path fill="url(#steel)" d="M647 171V18l32 -8V171Z"/><path fill="#5799d2" d="M679 10l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M649 20l28 -7V171h-28Z"/><path stroke="#ffe2ae" stroke-width="2" d="M647 18l32 -8"/><path fill="url(#steel)" d="M701 171V94l30 -8V171Z"/><path fill="#5799d2" d="M731 86l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M703 96l26 -7V171h-26Z"/><path stroke="#ffe2ae" stroke-width="2" d="M701 94l30 -8"/><path fill="url(#steel)" d="M741 171V66l30 -8V171Z"/><path fill="#5799d2" d="M771 58l12 6V171h-12Z"/>
+   <path fill="url(#glass)" d="M743 68l26 -7V171h-26Z"/><path stroke="#ffe2ae" stroke-width="2" d="M741 66l30 -8"/><path stroke="#17498b" d="M654 12V0m16 14V0M632 39V12m-292 77V50"/><path fill="url(#water)" d="M24 167h782v38H24Z"/><path d="M125 170h13" stroke="#fff" opacity=".5"/><path d="M196 183h20" stroke="#d4edff" opacity=".5"/><path d="M267 196h27" stroke="#d4edff" opacity=".5"/><path d="M338 174h34" stroke="#fff" opacity=".5"/><path d="M409 187h41" stroke="#d4edff" opacity=".5"/><path d="M480 200h48" stroke="#d4edff" opacity=".5"/><path d="M551 178h55" stroke="#fff" opacity=".5"/><path d="M622 191h62" stroke="#d4edff" opacity=".5"/><path d="M693 204h69" stroke="#d4edff" opacity=".5"/><path d="M157 182h13" stroke="#fff" opacity=".5"/><path d="M228 195h20" stroke="#d4edff" opacity=".5"/><path d="M299 173h27" stroke="#d4edff" opacity=".5"/><path d="M370 186h34" stroke="#fff" opacity=".5"/><path d="M441 199h41" stroke="#d4edff" opacity=".5"/><path d="M512 177h48" stroke="#d4edff" opacity=".5"/><path d="M583 190h55" stroke="#fff" opacity=".5"/><path d="M654 203h62" stroke="#d4edff" opacity=".5"/><path d="M725 181h69" stroke="#d4edff" opacity=".5"/><path d="M189 194h13" stroke="#fff" opacity=".5"/><path d="M260 172h20" stroke="#d4edff" opacity=".5"/><path d="M331 185h27" stroke="#d4edff" opacity=".5"/><path d="M402 198h34" stroke="#fff" opacity=".5"/><path d="M473 176h41" stroke="#d4edff" opacity=".5"/><path d="M544 189h48" stroke="#d4edff" opacity=".5"/><path d="M615 202h55" stroke="#fff" opacity=".5"/><path d="M686 180h62" stroke="#d4edff" opacity=".5"/><path d="M150 193h69" stroke="#d4edff" opacity=".5"/><path d="M221 171h13" stroke="#fff" opacity=".5"/><path d="M292 184h20" stroke="#d4edff" opacity=".5"/><path d="M363 197h27" stroke="#d4edff" opacity=".5"/><path d="M434 175h34" stroke="#fff" opacity=".5"/><path d="M505 188h41" stroke="#d4edff" opacity=".5"/><path d="M576 201h48" stroke="#d4edff" opacity=".5"/><path d="M647 179h55" stroke="#fff" opacity=".5"/><path d="M718 192h62" stroke="#d4edff" opacity=".5"/><path d="M182 170h69" stroke="#d4edff" opacity=".5"/><path d="M253 183h13" stroke="#fff" opacity=".5"/><path d="M324 196h20" stroke="#d4edff" opacity=".5"/><path d="M395 174h27" stroke="#d4edff" opacity=".5"/><path d="M466 187h34" stroke="#fff" opacity=".5"/><path d="M537 200h41" stroke="#d4edff" opacity=".5"/><path d="M608 178h48" stroke="#d4edff" opacity=".5"/><path d="M679 191h55" stroke="#fff" opacity=".5"/><path d="M143 204h62" stroke="#d4edff" opacity=".5"/><path d="M214 182h69" stroke="#d4edff" opacity=".5"/><path d="M285 195h13" stroke="#fff" opacity=".5"/><path stroke="#336da4" stroke-width="2" fill="none" d="M102 170C175 167 234 144 296 67 Q407 223 584 18 Q635 111 800 117"/><g stroke="#397abb" stroke-width="1.25"><path d="M130 167.2V169.7"/><path d="M141 165.0V168.9"/><path d="M152 162.2V168.0"/><path d="M163 158.7V167.1"/><path d="M174 154.6V166.3"/><path d="M185 149.9V165.4"/><path d="M196 144.6V164.5"/><path d="M207 138.6V163.6"/><path d="M218 132.0V162.8"/><path d="M229 124.7V161.9"/><path d="M240 116.9V161.0"/><path d="M251 108.4V160.2"/><path d="M262 99.2V159.3"/><path d="M273 89.5V158.4"/><path d="M284 79.1V157.6"/><path d="M295 68.0V156.7"/><path d="M306 80.2V155.8"/><path d="M317 92.7V155.0"/><path d="M328 103.3V154.1"/><path d="M339 112.1V153.2"/><path d="M350 119.3V152.3"/><path d="M361 125.0V151.5"/><path d="M372 129.3V150.6"/><path d="M383 132.2V149.7"/><path d="M394 133.9V148.9"/><path d="M405 134.4V148.0"/><path d="M416 133.8V147.1"/><path d="M427 132.1V146.3"/><path d="M438 129.4V145.4"/><path d="M449 125.8V144.5"/><path d="M460 121.2V143.7"/><path d="M471 115.8V142.8"/><path d="M482 109.6V141.9"/><path d="M493 102.5V141.1"/><path d="M504 94.8V140.2"/><path d="M515 86.2V139.3"/><path d="M526 77.0V138.4"/><path d="M537 67.2V137.6"/><path d="M548 56.6V136.7"/><path d="M559 45.5V135.8"/><path d="M570 33.8V135.0"/><path d="M581 21.5V134.1"/><path d="M592 31.0V133.2"/><path d="M603 45.3V132.4"/><path d="M614 56.7V131.5"/><path d="M625 66.1V130.6"/><path d="M636 74.0V129.8"/><path d="M647 80.8V128.9"/><path d="M658 86.6V128.0"/><path d="M669 91.7V127.1"/><path d="M680 96.1V126.3"/><path d="M691 99.9V125.4"/><path d="M702 103.1V124.5"/><path d="M713 106.0V123.7"/><path d="M724 108.4V122.8"/><path d="M735 110.5V121.9"/><path d="M746 112.3V121.1"/><path d="M757 113.7V120.2"/><path d="M768 114.9V119.3"/><path d="M779 115.9V118.5"/></g><path d="M102 170L805 114L805 131L102 175Z" fill="#163c78"/><path d="M100 171L805 115" stroke="#f58a4f" stroke-width="3"/>
+ <path d="M293 189L296 61L306 62L310 187M568 192L576 14L592 12L601 192" fill="url(#steel)"/>
+ <path d="M584 16L582 191M299 64L301 188" stroke="#75b4e3" stroke-width="3"/><path d="M574 16l19-3M295 62h12" stroke="#ff8a46" stroke-width="5"/>
+ <path d="M560 193h50M282 189h37" stroke="#184781" stroke-width="6"/>
+ <path stroke="#417fbd" fill="none" d="M137 40L292 61M300 58L576 10M137 34v12m18-9v8M137 112v16m-8-8h16"/>
+ </svg>
+</div></div>
+<nav aria-label="选择课程"><div class="wrap course" id="courses"></div></nav>
+<main class="wrap">
+<div class="choices" id="choices" aria-label="本课程实验"></div>
+<section class="lab" aria-labelledby="title"><div class="labHead"><div><h2 id="title">正在准备实验</h2><p id="question"></p></div><div class="mark" id="mark"></div></div>
+<div class="line">
+<figure><canvas id="chart" role="img" aria-describedby="readout"></canvas><figcaption id="legend" class="legend"></figcaption></figure>
+<div class="panel"><div class="caption"><b>实验参数</b><button id="reset" type="button">↺ 恢复初始值</button></div>
+<div id="sliders"></div><div class="buttons" id="buttons"></div></div></div>
+<div id="metrics" class="metrics" aria-live="polite"></div><p id="readout"></p></section>
+<noscript>请在允许 JavaScript 的浏览器中打开此文件，即可操作实验。</noscript>
+<div class="explain"><article id="example" class="notes"></article><article id="use" class="notes"></article></div>
+<div id="next" class="next"></div>
+</main>
+<footer><div class="wrap foot"><span>全部实验在本机计算。示例数据仅供教学。</span><a href="index.html#bourbaki">惟楚有数　/　Bourbaki: 数学在实践中的应用</a></div></footer>
+<script>
+'use strict'
+const lessons=[["泰勒逼近","用多项式描出一段正弦曲线","从原点出发，三次多项式能跟着正弦曲线走多远？",[["多项式次数",1,9,2,3],["观察位置 x",-3.1,3.1,0.05,1,"rad"]],["不查表，估算 sin 1","把 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>sin</mi><mo>⁡</mo><mi>x</mi></mstyle></mrow></semantics></math></span></span> 在 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>0</mn></mstyle></mrow></semantics></math></span></span> 处展开。函数值和前四阶导数在这里依次是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mo>−</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn></mstyle></mrow></semantics></math></span></span>。代入泰勒公式，四次项也为零，所以四阶展开式与三阶多项式相同。","取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>x</mi><mo>=</mo><mn>1</mn></mstyle></mrow></semantics></math></span></span> 弧度，得到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>P</mi><mn>3</mn></msub><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy=\"false\">!</mo></mrow></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac></mstyle></mrow></semantics></math></span></span>。第五阶导数为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>cos</mi><mo>⁡</mo><mi>x</mi></mstyle></mrow></semantics></math></span></span>，绝对值不超过 1。由拉格朗日余项，误差不超过 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><mn>1</mn><mrow><mn>5</mn><mo stretchy=\"false\">!</mo></mrow></mfrac><mo>≈</mo><mn>0.00833</mn></mstyle></mrow></semantics></math></span></span>。","实际误差约为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>0.00814</mn></mstyle></mrow></semantics></math></span></span>。把多项式次数调到 5，看看增加的 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mfrac><msup><mi>x</mi><mn>5</mn></msup><mn>120</mn></mfrac></mstyle></mrow></semantics></math></span></span> 会把结果推向哪一侧。"],["钟摆为什么只在小角度下近似等时？","理想单摆的回复力沿摆动方向与 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo>−</mo><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mstyle></mrow></semantics></math></span></span> 成正比。角度很小时，用 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>θ</mi></mstyle></mrow></semantics></math></span></span> 代替 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mstyle></mrow></semantics></math></span></span>，方程就变成容易处理的线性振动方程。","先选一次多项式。取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>θ</mi><mo>=</mo><mn>0.1</mn></mstyle></mrow></semantics></math></span></span> 时两条线几乎重合，调到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>1</mn></mstyle></mrow></semantics></math></span></span> 弧度时偏差已经很明显。角度越大，使用小角近似时就越需要检查误差。"]],["黎曼和","把水坝分成一条条横带","水越深，压强越大。用每层中点的压强代替整层，合力会偏大还是偏小？",[["水深 H",1,12,0.5,5,"m"],["分层数 n",2,60,1,6],["取样位置",["层顶","中点","层底"],0,1,2]],["坝面宽 10 米，水深 5 米","从水面向下量深度 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>y</mi></mstyle></mrow></semantics></math></span></span>。静水表压为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>p</mi><mo stretchy=\"false\">(</mo><mi>y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>9.8</mn><mi>y</mi></mstyle></mrow></semantics></math></span></span>，单位为千帕。第 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>j</mi></mstyle></mrow></semantics></math></span></span> 层厚度 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi mathvariant=\"normal\">Δ</mi><mi>y</mi><mo>=</mo><mn>5</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mstyle></mrow></semantics></math></span></span>，受水面积是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>10</mn><mi mathvariant=\"normal\">Δ</mi><mi>y</mi></mstyle></mrow></semantics></math></span></span> 平方米。用层底的压强估计这一层的力。","各层相加，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>F</mi><mi>n</mi></msub><mo>=</mo><mn>98</mn><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Δ</mi><mi>y</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>j</mi></mstyle></mrow></semantics></math></span></span>。由 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo>∑</mo><mi>j</mi><mo>=</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mn>2</mn></mstyle></mrow></semantics></math></span></span> 得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>F</mi><mi>n</mi></msub><mo>=</mo><mn>1225</mn><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span> 千牛。","令 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mstyle></mrow></semantics></math></span></span>，得到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>F</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>5</mn></msubsup><mn>98</mn><mi>y</mi><mtext> </mtext><mi>d</mi><mi>y</mi><mo>=</mo><mn>1225</mn></mstyle></mrow></semantics></math></span></span> 千牛。若改用层顶，结果变成 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>1225</mn><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span>。两种近似的平均就是中点法。"],["定积分与水坝水压力","假设静水密度为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>1000</mn><mtext> </mtext><mrow><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">/</mi><msup><mi mathvariant=\"normal\">m</mi><mn>3</mn></msup></mrow></mstyle></mrow></semantics></math></span></span>，取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>g</mi><mo>=</mo><mn>9.8</mn><mtext> </mtext><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">/</mi><msup><mi mathvariant=\"normal\">s</mi><mn>2</mn></msup></mrow></mstyle></mrow></semantics></math></span></span>，竖直矩形坝面背水一侧为空气。图中压强曲线下的面积乘坝宽，才是单侧静水合力。","保持宽度不变，水深加倍会使受水面积和平均压强各加倍，所以合力增至四倍。模型省略水流、波浪和结构受力，仅用于理解积分。"]],["旋转体","用薄圆盘拼出旋转体","固定轴长和底面半径。改变轮廓后，旋转体的体积如何变化？",[["轮廓指数 p",0.5,3,0.25,1],["圆盘数 n",2,50,1,6]],["圆锥体积中的三分之一从哪里来？","沿轴向测量 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>x</mi></mstyle></mrow></semantics></math></span></span>，由 0 到 3 米，半径为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>r</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn><msup><mo stretchy=\"false\">)</mo><mi>p</mi></msup></mstyle></mrow></semantics></math></span></span> 米。取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>p</mi><mo>=</mo><mn>1</mn></mstyle></mrow></semantics></math></span></span> 就是圆锥。垂直截面的面积为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mi>π</mi><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>9</mn></mstyle></mrow></semantics></math></span></span>。","将区间等分，截面半径取每段中点的值。每个圆盘体积是面积乘厚度。让厚度趋于零，体积为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>V</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mfrac><mrow><mi>π</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>9</mn></mfrac><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><mi>π</mi></mstyle></mrow></semantics></math></span></span> 立方米。","同底同高的圆柱体积是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>3</mn><mi>π</mi></mstyle></mrow></semantics></math></span></span>，所以圆锥占三分之一。一般地，令 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>u</mi><mo>=</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn></mstyle></mrow></semantics></math></span></span>，便有 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>V</mi><mo>=</mo><mn>3</mn><mi>π</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>u</mi><mrow><mn>2</mn><mi>p</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>u</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn><mi>p</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mstyle></mrow></semantics></math></span></span>。"],["瓶身的轮廓与容量","要估计轴对称容器的容量，可以沿轴线测出不同位置的内径。把内径减半后再平方，乘以 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>π</mi></mstyle></mrow></semantics></math></span></span>，就得到当地的截面积。","调大 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>p</mi></mstyle></mrow></semantics></math></span></span>，大部分位置的半径变小。面积与半径的平方成正比，因而局部轮廓的变化会显著影响容量。若壁厚不可忽略，应使用内侧轮廓。"]],["微分方程","有阻力的小车还会一直加速吗？","播放运动，观察速度趋于稳定后，车为什么还在前进。横轴时间为秒。",[["恒定驱动加速度 a",1,6,0.5,3,"m/s²"],["线性阻力系数 k",0.1,2,0.1,0.6,"s⁻¹"],["时间 t",0,8,0.05,3,"s"]],["驱动力恒定，阻力与速度成正比","从静止出发，速度满足 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>v</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>=</mo><mi>a</mi><mo>−</mo><mi>k</mi><mi>v</mi></mstyle></mrow></semantics></math></span></span>，其中 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>k</mi><mo>&gt;</mo><mn>0</mn></mstyle></mrow></semantics></math></span></span>。两边乘以 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></mstyle></mrow></semantics></math></span></span>，左边合并为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup><mi>v</mi><msup><mo stretchy=\"false\">)</mo><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>=</mo><mi>a</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></mstyle></mrow></semantics></math></span></span>。","从 0 积到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>t</mi></mstyle></mrow></semantics></math></span></span>，利用 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>v</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow></semantics></math></span></span>，得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup><mi>v</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mi>a</mi><mi>k</mi></mfrac><mo stretchy=\"false\">(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span>。因此 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>v</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mi>a</mi><mi>k</mi></mfrac><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mi>t</mi></mrow></msup><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span>，极限是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mi mathvariant=\"normal\">/</mi><mi>k</mi></mstyle></mrow></semantics></math></span></span>。","位移是速度曲线下的面积。把原方程积分并整理得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>s</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>a</mi><mi>t</mi><mo>−</mo><mi>v</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><mi>k</mi></mfrac></mstyle></mrow></semantics></math></span></span>。例如 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mo>=</mo><mn>3</mn><mo separator=\"true\">,</mo><mi>k</mi><mo>=</mo><mn>0.6</mn></mstyle></mrow></semantics></math></span></span> 时，极限速度为 5 米每秒。"],["微分方程与人口增长","某地区初始人口 10 万，假定人口瞬时净增长率恒为每年 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>1</mn><mi mathvariant=\"normal\">%</mi></mstyle></mrow></semantics></math></span></span>，则 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>P</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>=</mo><mn>0.01</mn><mi>P</mi></mstyle></mrow></semantics></math></span></span>。当 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>P</mi><mo>&gt;</mo><mn>0</mn></mstyle></mrow></semantics></math></span></span> 时，两边除以 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>P</mi></mstyle></mrow></semantics></math></span></span>，得到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mi>ln</mi><mo>⁡</mo><mi>P</mi><msup><mo stretchy=\"false\">)</mo><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>=</mo><mn>0.01</mn></mstyle></mrow></semantics></math></span></span>。","由初值解得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>P</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>10</mn><msup><mi>e</mi><mrow><mn>0.01</mn><mi>t</mi></mrow></msup></mstyle></mrow></semantics></math></span></span> 万人，十年后约 11.05 万。小车的速度越大，阻力越大。这个人口模型中，人口越多，单位时间净增量越大。两种反馈方向不同。","这是常增长率假设下的推演。迁移、年龄结构和资源变化都会改变实际增长率。"]],["弯道曲率","同一条弯道，哪里转弯最急？","移动标记点，让橙色圆贴着路面走。圆的半径越小，局部转向越快。",[["弯道系数 a",0.4,1.5,0.05,0.9],["横向位置 x",-55,55,1,16,"m"]],["比较顶点和离顶点 25 米处","以米为单位，取中心线 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>100</mn></mstyle></mrow></semantics></math></span></span>。曲率衡量每走一小段弧长，切线方向改变多少。由 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>θ</mi><mo>=</mo><mi>arctan</mi><mo>⁡</mo><msup><mi>y</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></mstyle></mrow></semantics></math></span></span> 与 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><msup><mi>y</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></msqrt><mtext> </mtext><mi>d</mi><mi>x</mi></mstyle></mrow></semantics></math></span></span>，相除得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>κ</mi><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">∣</mi><msup><mi>y</mi><mrow><mo mathvariant=\"normal\">′</mo><mo mathvariant=\"normal\">′</mo></mrow></msup><mi mathvariant=\"normal\">∣</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mo stretchy=\"false\">(</mo><msup><mi>y</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><msup><mo stretchy=\"false\">)</mo><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow></mfrac></mstyle></mrow></semantics></math></span></span>。","这里 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>y</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>=</mo><mi>x</mi><mi mathvariant=\"normal\">/</mi><mn>50</mn></mstyle></mrow></semantics></math></span></span>，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>y</mi><mrow><mo mathvariant=\"normal\">′</mo><mo mathvariant=\"normal\">′</mo></mrow></msup><mo>=</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>50</mn></mstyle></mrow></semantics></math></span></span>。局部曲率半径 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>R</mi><mo>=</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>κ</mi></mstyle></mrow></semantics></math></span></span>，顶点处 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>R</mi><mo>=</mo><mn>50</mn></mstyle></mrow></semantics></math></span></span> 米，而 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>x</mi><mo>=</mo><mn>25</mn></mstyle></mrow></semantics></math></span></span> 处 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>R</mi><mo>=</mo><mn>50</mn><mo stretchy=\"false\">(</mo><mn>1.25</mn><msup><mo stretchy=\"false\">)</mo><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>≈</mo><mn>69.88</mn></mstyle></mrow></semantics></math></span></span> 米。","把系数调到 1，分别将标记点移到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo>−</mo><mn>25</mn></mstyle></mrow></semantics></math></span></span> 和 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>25</mn></mstyle></mrow></semantics></math></span></span>。切线斜率变号，但曲率半径相同。"],["道路中心线的局部几何","如果只看斜率，顶点的切线水平，可能误以为那里最平直。曲率关注的是方向改变的快慢。图中圆心在法线上，密切圆与道路在接触点有相同的切向和曲率。","图中的道路是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mn>100</mn></mstyle></mrow></semantics></math></span></span> 的理想平面模型。真实道路还涉及缓和曲线、坡度等条件，图示不用于道路设计或驾驶决策。"]],["矩阵变换","方格经过矩阵，会变成什么形状？","蓝色和橙色箭头表示变换后的两条坐标轴方向。把一个系数调过零，观察方向与面积。",[["左上 a",-2,2,0.1,1.6],["右上 b",-2,2,0.1,0.7],["左下 c",-2,2,0.1,-0.3],["右下 d",-2,2,0.1,1.2]],["从两个基向量推出整幅图","取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\">(</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">)</mo></mrow></mstyle></mrow></semantics></math></span></span>。第一列是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>e</mi><mn>1</mn></msub></mstyle></mrow></semantics></math></span></span> 的像 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>0</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>，第二列是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>e</mi><mn>2</mn></msub></mstyle></mrow></semantics></math></span></span> 的像 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>。因为矩阵乘法满足线性性，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>y</mi><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span> 的像为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo separator=\"true\">,</mo><mi>y</mi><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>。","单位正方形的第四个顶点 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span> 移到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>。所得平行四边形底长 2、高 1，面积为 2，恰好等于 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi mathvariant=\"normal\">∣</mi><mi>det</mi><mo>⁡</mo><mi>A</mi><mi mathvariant=\"normal\">∣</mi></mstyle></mrow></semantics></math></span></span>。","一般矩阵 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mo fence=\"true\">(</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mi>a</mi></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mi>c</mi></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mi>d</mi></mstyle></mtd></mtr></mtable><mo fence=\"true\">)</mo></mrow></mstyle></mrow></semantics></math></span></span> 的有向面积倍率为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mstyle></mrow></semantics></math></span></span>。其符号表示方向是否翻转，绝对值给出面积倍率。"],["图形处理中的剪切","把 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mo>=</mo><mi>d</mi><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mi>c</mi><mo>=</mo><mn>0</mn></mstyle></mrow></semantics></math></span></span>，仅改变 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>b</mi></mstyle></mrow></semantics></math></span></span>。这时每个点的横坐标增加 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>b</mi><mi>y</mi></mstyle></mrow></semantics></math></span></span>，纵坐标不变。不同高度的点向左右移动的距离不同，竖直边会变斜。","行列式始终为 1。字形可以变成斜体，理论面积却不变。处理像素时还需插值，画面的清晰度不一定保持。"]],["特征向量","两座楼怎样一起振动？","在两种振型之间切换。保持地基参数不变，连接弹簧会影响哪个振型的频率？",[["地基刚度 / 质量 a",1,6,0.5,4,"s⁻²"],["连接刚度 / 质量 b",0.5,5,0.5,2,"s⁻²"],["振型",["同向振型","反向振型"],0,1,0],["时间 t",0,8,0.05,1,"s"]],["两个振动方向为什么能保持不变？","把两栋相同楼宇简化为两个等质量振子。位移列向量 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>x</mi><mo>=</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>x</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span> 满足 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>x</mi><mrow><mo mathvariant=\"normal\">′</mo><mo mathvariant=\"normal\">′</mo></mrow></msup><mo>=</mo><mo>−</mo><mi>M</mi><mi>x</mi></mstyle></mrow></semantics></math></span></span>，其中 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>M</mi><mo>=</mo><mrow><mo fence=\"true\">(</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>−</mo><mi>b</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo>−</mo><mi>b</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mstyle></mtd></mtr></mtable><mo fence=\"true\">)</mo></mrow></mstyle></mrow></semantics></math></span></span>，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mo separator=\"true\">,</mo><mi>b</mi></mstyle></mrow></semantics></math></span></span> 是地基与连接弹簧刚度分别除以质量的结果。","逐行相乘得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>M</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup><mo>=</mo><mi>a</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>M</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup><mo>=</mo><mo stretchy=\"false\">(</mo><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>。两个特征向量都只被缩放，方向保持在各自的直线上。","若位移从特征向量 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>u</mi></mstyle></mrow></semantics></math></span></span> 出发且初速度为零，设 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>x</mi><mo>=</mo><mi>u</mi><mi>cos</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>ω</mi><mi>t</mi><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span>。代入得到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mi>λ</mi></mstyle></mrow></semantics></math></span></span>，所以角频率为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msqrt><mi>λ</mi></msqrt></mstyle></mrow></semantics></math></span></span>，周期为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>2</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>λ</mi></msqrt></mstyle></mrow></semantics></math></span></span>。"],["特征值与建筑结构振动","取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mo>=</mo><mn>4</mn><mo separator=\"true\">,</mo><mi>b</mi><mo>=</mo><mn>2</mn></mstyle></mrow></semantics></math></span></span>。同向振动时连接弹簧不伸缩，角频率为 2 弧度每秒。反向振动时两端相对位移加倍，角频率为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msqrt><mn>8</mn></msqrt></mstyle></mrow></semantics></math></span></span> 弧度每秒。","真实楼宇具有许多自由度。工程师通过不同振型分解复杂运动。这里忽略阻尼和外力，只展示两种自由振动，图中位移经过放大。"]],["SVD 压缩","一幅图保留几项就能认出来？","拖动保留项数，对比桥梁的吊索和楼宇的窗格。左图为原图，右图为实时重建。",[["保留项数 k",1,40,1,5],["演示图像",["跨江大桥","城市楼群"],0,1,0]],["从四个像素看奇异值分解","设灰度矩阵 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>A</mi><mo>=</mo><mrow><mo fence=\"true\">(</mo><mtable rowspacing=\"0.16em\" columnalign=\"center center\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mn>3</mn></mstyle></mtd></mtr></mtable><mo fence=\"true\">)</mo></mrow></mstyle></mrow></semantics></math></span></span>。单位向量 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>u</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup><mi mathvariant=\"normal\">/</mi><msqrt><mn>2</mn></msqrt></mstyle></mrow></semantics></math></span></span>、<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>v</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup><mi mathvariant=\"normal\">/</mi><msqrt><mn>2</mn></msqrt></mstyle></mrow></semantics></math></span></span> 互相正交，且 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>A</mi><mi>u</mi><mo>=</mo><mn>4</mn><mi>u</mi></mstyle></mrow></semantics></math></span></span>、<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>A</mi><mi>v</mi><mo>=</mo><mn>2</mn><mi>v</mi></mstyle></mrow></semantics></math></span></span>。","这里两个特征值均为正，所以奇异值也是 4 和 2，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>A</mi><mo>=</mo><mn>4</mn><mi>u</mi><msup><mi>u</mi><mi>T</mi></msup><mo>+</mo><mn>2</mn><mi>v</mi><msup><mi>v</mi><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>。只保留第一项，就得到四个元素都为 2 的矩阵。整体亮度仍在，局部对比消失。","本实验用两幅程序生成的灰度图。计算 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>A</mi><mi>T</mi></msup><mi>A</mi></mstyle></mrow></semantics></math></span></span> 的单位特征向量 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>v</mi><mi>j</mi></msub></mstyle></mrow></semantics></math></span></span>，按特征值从大到小排列，实时显示 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mo stretchy=\"false\">(</mo><mi>A</mi><msub><mi>v</mi><mi>j</mi></msub><mo stretchy=\"false\">)</mo><msubsup><mi>v</mi><mi>j</mi><mi>T</mi></msubsup></mstyle></mrow></semantics></math></span></span>。"],["矩阵分解与人工智能","神经网络的一层常用矩阵 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>W</mi></mstyle></mrow></semantics></math></span></span> 把输入变为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>W</mi><mi>x</mi></mstyle></mrow></semantics></math></span></span>。若 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>W</mi></mstyle></mrow></semantics></math></span></span> 是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>m</mi><mo>×</mo><mi>n</mi></mstyle></mrow></semantics></math></span></span> 矩阵且可由低秩矩阵近似，可以先把输入投到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>k</mi></mstyle></mrow></semantics></math></span></span> 维，再映回 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>m</mi></mstyle></mrow></semantics></math></span></span> 维。","例如 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>512</mn><mo>×</mo><mn>512</mn></mstyle></mrow></semantics></math></span></span> 的矩阵有 262144 个参数。用秩 32 的两个因子并把奇异值吸收进其中一个，只需 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>32</mn><mo stretchy=\"false\">(</mo><mn>512</mn><mo>+</mo><mn>512</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>32768</mn></mstyle></mrow></semantics></math></span></span> 个参数。压缩后仍须检验具体任务的表现。"]],["最小二乘","哪条直线更贴近测量点？","橙色线段记录各点的竖向误差。改变斜率，让这些误差的平方和尽可能小。",[["最右点的偏移量",-3,3,0.1,0],["拟合斜率",-0.2,2.4,0.01,0.7]],["用五个观测点找到最优斜率","取横坐标 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo>−</mo><mn>2</mn><mo separator=\"true\">,</mo><mo>−</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn></mstyle></mrow></semantics></math></span></span>，纵坐标 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo>−</mo><mn>1.2</mn><mo separator=\"true\">,</mo><mn>0.3</mn><mo separator=\"true\">,</mo><mn>1.4</mn><mo separator=\"true\">,</mo><mn>2.6</mn><mo separator=\"true\">,</mo><mn>3.5</mn></mstyle></mrow></semantics></math></span></span>。令拟合直线为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mstyle></mrow></semantics></math></span></span>，目标是让 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>S</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy=\"false\">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>m</mi><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>b</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mstyle></mrow></semantics></math></span></span> 最小。","先对 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>b</mi></mstyle></mrow></semantics></math></span></span> 求偏导并令其为零。由于 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mstyle></mrow></semantics></math></span></span>，得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>b</mi><mo>=</mo><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover><mo>=</mo><mn>1.32</mn></mstyle></mrow></semantics></math></span></span>。再对 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>m</mi></mstyle></mrow></semantics></math></span></span> 求偏导并令其为零，得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>m</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac><mo>=</mo><mfrac><mn>11.7</mn><mn>10</mn></mfrac><mo>=</mo><mn>1.17</mn></mstyle></mrow></semantics></math></span></span>。","固定最优截距后，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>S</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>S</mi><mo stretchy=\"false\">(</mo><mn>1.17</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mn>10</mn><mo stretchy=\"false\">(</mo><mi>m</mi><mo>−</mo><mn>1.17</mn><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mstyle></mrow></semantics></math></span></span>。所以斜率偏离 1.17 越多，损失越大。"],["最小二乘与卫星定位","每颗卫星提供一个伪距观测。接收机通常需要同时估计三个位置分量与钟差。先在一个候选位置附近线性化，得到近似关系 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>H</mi><mi mathvariant=\"normal\">Δ</mi><mi>x</mi><mo>≈</mo><mi>r</mi></mstyle></mrow></semantics></math></span></span>。","若有多于四条观测，且设计矩阵满列秩，可用最小二乘寻找改正量。令残差平方和对各分量的导数为零，得到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>H</mi><mi>T</mi></msup><mi>H</mi><mi mathvariant=\"normal\">Δ</mi><mi>x</mi><mo>=</mo><msup><mi>H</mi><mi>T</mi></msup><mi>r</mi></mstyle></mrow></semantics></math></span></span>。更新位置后，再次线性化。","图中直线是同一原理的二维示例。改变最右点的偏移量，可观察异常测量如何带动拟合结果。"]],["正交投影","怎样找到直线上最近的一点？","旋转经过原点的直线，观察橙色残差与绿色投影之间的夹角。",[["方向角",0,180,1,28,"°"],["向量横坐标",-4,4,0.1,1.7],["向量纵坐标",-4,4,0.1,3.8]],["把向量投影到对角线","取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>x</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>，目标直线为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>y</mi><mo>=</mo><mi>x</mi></mstyle></mrow></semantics></math></span></span>，方向向量 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>u</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>。设垂足为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>t</mi><mi>u</mi></mstyle></mrow></semantics></math></span></span>，要求 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>u</mi><mi>T</mi></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mi>u</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow></semantics></math></span></span>，于是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>t</mi><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>x</mi></mrow><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>u</mi></mrow></mfrac><mo>=</mo><mn>2</mn></mstyle></mrow></semantics></math></span></span>。","投影是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>2</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>，残差是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>T</mi></msup></mstyle></mrow></semantics></math></span></span>，长度为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msqrt><mn>2</mn></msqrt></mstyle></mrow></semantics></math></span></span>。对直线上任意另一点 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>s</mi><mi>u</mi></mstyle></mrow></semantics></math></span></span>，由勾股定理得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi mathvariant=\"normal\">∥</mi><mi>x</mi><mo>−</mo><mi>s</mi><mi>u</mi><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup><mo>=</mo><mi mathvariant=\"normal\">∥</mi><mi>x</mi><mo>−</mo><mi>t</mi><mi>u</mi><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup><mo>+</mo><mo stretchy=\"false\">(</mo><mi>s</mi><mo>−</mo><mi>t</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mi mathvariant=\"normal\">∥</mi><mi>u</mi><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup></mstyle></mrow></semantics></math></span></span>。","右侧第二项总是非负，只在另一点恰好等于垂足时为零，因而垂足确实最近。"],["沿轨道方向分解速度","若车辆轨道的单位切向量是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>e</mi></mstyle></mrow></semantics></math></span></span>，观测速度是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>v</mi></mstyle></mrow></semantics></math></span></span>，则沿轨速度为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>e</mi><mi>T</mi></msup><mi>v</mi></mstyle></mrow></semantics></math></span></span>，对应向量为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">(</mo><msup><mi>e</mi><mi>T</mi></msup><mi>v</mi><mo stretchy=\"false\">)</mo><mi>e</mi></mstyle></mrow></semantics></math></span></span>。把这部分从 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>v</mi></mstyle></mrow></semantics></math></span></span> 中减掉，剩下的方向与轨道垂直。","若把方向角调到 0°，投影只保留横向分量。调到 90°，则只保留纵向分量。"]],["大数定律","试验越多，频率一定越接近概率吗？","固定成功概率，逐步增加试验次数。留意蓝线短时远离橙线的片段。",[["成功概率 p",0.05,0.95,0.05,0.45,"%"],["试验次数 n",20,5000,20,400]],["一百次与一万次有何不同？","每次独立试验成功记为 1，失败记为 0。设 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>X</mi><mi>i</mi></msub></mstyle></mrow></semantics></math></span></span> 表示第 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>i</mi></mstyle></mrow></semantics></math></span></span> 次的结果，则 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>E</mi><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi></mstyle></mrow></semantics></math></span></span>，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi mathvariant=\"normal\">Var</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span>。","累计成功频率为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>X</mi><mi>i</mi></msub></mstyle></mrow></semantics></math></span></span>。独立时方差相加，再除以 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>n</mi><mn>2</mn></msup></mstyle></mrow></semantics></math></span></span>，可得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi mathvariant=\"normal\">Var</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>n</mi></mstyle></mrow></semantics></math></span></span>。","当 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>p</mi><mo>=</mo><mn>0.5</mn></mstyle></mrow></semantics></math></span></span>，100 次试验的频率标准差为 0.05，10000 次时降为 0.005。切比雪夫不等式给出 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>P</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><mi>p</mi><mi mathvariant=\"normal\">∣</mi><mo>≥</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mfrac><mrow><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow></semantics></math></span></span>，随 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>n</mi></mstyle></mrow></semantics></math></span></span> 增大趋于零。"],["通信链路的丢包率","把丢失一个数据包视为一次成功事件。若网络状态稳定，且各次丢包相互独立，记录足够多的数据包能降低频率估计的波动。","切换几次试验，看不同路径怎样靠近相同的概率。实际网络可能连续丢包，还可能在高峰时段改变状态，此时要先检查独立性与稳定性。"]],["中心极限定理","偏斜的数据也能形成钟形曲线吗？","每组从均值为 1 的指数分布独立抽样。先设 n=1，再改为 10 或 40，观察右尾。",[["每组样本量 n",1,60,1,5],["重复组数",200,5000,200,2400]],["等待时间的平均值","设每次等待时间 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msub><mi>X</mi><mi>i</mi></msub></mstyle></mrow></semantics></math></span></span> 独立且服从参数为 1 的指数分布，均值和方差都为 1。组均值 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover></mstyle></mrow></semantics></math></span></span> 的均值为 1，方差为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>n</mi></mstyle></mrow></semantics></math></span></span>。","将组均值减去 1，再除以标准差 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>1</mn><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mstyle></mrow></semantics></math></span></span>，得到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>Z</mi><mo>=</mo><msqrt><mi>n</mi></msqrt><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span>。中心极限定理说明，随着每组样本量增加，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>Z</mi></mstyle></mrow></semantics></math></span></span> 的分布趋近标准正态分布。","取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>n</mi><mo>=</mo><mn>25</mn></mstyle></mrow></semantics></math></span></span>，则 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>&gt;</mo><mn>1.4</mn></mstyle></mrow></semantics></math></span></span> 等价于 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>Z</mi><mo>&gt;</mo><mn>2</mn></mstyle></mrow></semantics></math></span></span>。正态近似给出约 2.28%，但指数分布有较长右尾，有限样本下尾概率仍可能有明显偏差。"],["正态分布与工业质检","设稳定生产线上零件直径可用 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>N</mi><mo stretchy=\"false\">(</mo><mn>20</mn><mo separator=\"true\">,</mo><msup><mn>0.1</mn><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span> 毫米建模。若合格范围为 19.8 到 20.2 毫米，标准化后对应 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo>−</mo><mn>2</mn><mo>≤</mo><mi>Z</mi><mo>≤</mo><mn>2</mn></mstyle></mrow></semantics></math></span></span>，理论合格率约为 95.45%。","对单件作这种计算，需要先检验直径的正态模型。实验中接近正态的是标准化后的组均值，不能据此断言单件数据也服从正态分布。"]],["蒙特卡洛","用随机点估计圆周率","在正方形中均匀撒点。先猜圆内点数会占多少，再增加点数。",[["随机点数",100,10000,100,800]],["为什么圆内比例要乘以四？","在 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">[</mo><mo>−</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">]</mo><mn>2</mn></msup></mstyle></mrow></semantics></math></span></span> 上独立均匀取点。单位圆面积为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>π</mi></mstyle></mrow></semantics></math></span></span>，正方形面积为 4，所以落在圆内的概率是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>p</mi><mo>=</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>4</mn></mstyle></mrow></semantics></math></span></span>。","令 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>K</mi></mstyle></mrow></semantics></math></span></span> 为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>n</mi></mstyle></mrow></semantics></math></span></span> 个点中满足 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>≤</mo><mn>1</mn></mstyle></mrow></semantics></math></span></span> 的点数。若 1000 个点有 783 个在圆内，估计为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo>=</mo><mn>4</mn><mi>K</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo>=</mo><mn>3.132</mn></mstyle></mrow></semantics></math></span></span>。","因为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi mathvariant=\"normal\">Var</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>n</mi><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span>，可得 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi mathvariant=\"normal\">Var</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>=</mo><mn>16</mn><mi>p</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>n</mi></mstyle></mrow></semantics></math></span></span>。想让标准差减半，点数需要乘以 4。"],["不规则地块的面积","若已知一块长方形区域面积为 2 平方千米，其中有轮廓复杂的湖泊，可在矩形内均匀取点，判断每个点是否落入湖中。若湖内点比例约为 0.31，湖面面积估计为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>2</mn><mo>×</mo><mn>0.31</mn><mo>=</mo><mn>0.62</mn></mstyle></mrow></semantics></math></span></span> 平方千米。","均匀取点是关键。若抽样过于集中在岸边，即使点数很多也可能得到偏差很大的结果。"]],["置信区间","95% 置信区间的 95% 指什么？","每条横线是一批独立样本得到的区间。重新抽样，数一数有多少条线经过绿色真值线。",[["每组样本量 n",4,100,1,16],["置信水平",["90%","95%","99%"],0,1,1],["独立区间个数",20,100,10,50]],["均值未知，标准差已知为 1","从正态总体独立取 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>n</mi></mstyle></mrow></semantics></math></span></span> 个观测。因为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><msqrt><mi>n</mi></msqrt><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mstyle></mrow></semantics></math></span></span> 服从标准正态分布，它落在 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">[</mo><mo>−</mo><mn>1.96</mn><mo separator=\"true\">,</mo><mn>1.96</mn><mo stretchy=\"false\">]</mo></mstyle></mrow></semantics></math></span></span> 内的概率约为 95%。","把不等式中的 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>μ</mi></mstyle></mrow></semantics></math></span></span> 单独移到中间，得到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><mn>1.96</mn><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt><mo>≤</mo><mi>μ</mi><mo>≤</mo><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>+</mo><mn>1.96</mn><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mstyle></mrow></semantics></math></span></span>。例如 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>n</mi><mo>=</mo><mn>16</mn></mstyle></mrow></semantics></math></span></span>，观察到 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>0.2</mn></mstyle></mrow></semantics></math></span></span>，区间约为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo stretchy=\"false\">[</mo><mo>−</mo><mn>0.29</mn><mo separator=\"true\">,</mo><mn>0.69</mn><mo stretchy=\"false\">]</mo></mstyle></mrow></semantics></math></span></span>。","抽样前区间端点是随机的。抽样后给定区间与固定真值，覆盖与否已经确定。重复按同一规则抽样，长期约 95% 的区间会覆盖真值。"],["反复校准一台测量仪","假设仪器的测量误差相互独立、服从正态分布，且已知标准差为 1。以固定标准件为参照，反复取样估计平均偏移。模拟中将真值设为 0，便于核对覆盖。","实验直接模拟精确分布 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mo>=</mo><mi>Z</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt></mstyle></mrow></semantics></math></span></span>。保持置信水平不变，样本量从 16 增至 64，区间长度减半。若总体标准差未知，还要考虑估计它带来的不确定性。"]],["贝叶斯模型","检测器报警，产品就有缺陷吗？","上方看全部产品，下方只看报警产品。试着只改变缺陷率，观察真报警的占比。",[["产品缺陷率",0.005,0.3,0.005,0.01,"%"],["有缺陷时的报警率",0.5,1,0.01,0.9,"%"],["无缺陷时的误报警率",0.005,0.2,0.005,0.05,"%"]],["一万件产品中有多少会报警？","设 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>D</mi></mstyle></mrow></semantics></math></span></span> 表示有缺陷，<span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>A</mi></mstyle></mrow></semantics></math></span></span> 表示报警。假设缺陷率 1%，检出率 90%，误报警率 5%。每一万件产品中，预计 100 件有缺陷，其中 90 件报警。","其余 9900 件产品没有缺陷，仍预计有 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>9900</mn><mo>×</mo><mn>0.05</mn><mo>=</mo><mn>495</mn></mstyle></mrow></semantics></math></span></span> 件报警。已知报警后，应以全部报警产品为分母。于是 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>∣</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>90</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>90</mn><mo>+</mo><mn>495</mn><mo stretchy=\"false\">)</mo><mo>≈</mo><mn>15.38</mn><mi mathvariant=\"normal\">%</mi></mstyle></mrow></semantics></math></span></span>。","这就是贝叶斯公式。记缺陷率为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>p</mi></mstyle></mrow></semantics></math></span></span>，检出率为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>s</mi></mstyle></mrow></semantics></math></span></span>，误报警率为 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>f</mi></mstyle></mrow></semantics></math></span></span>，则 <span class=\"eq\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>P</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>∣</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mi>s</mi><mi>p</mi></mrow><mrow><mi>s</mi><mi>p</mi><mo>+</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mstyle></mrow></semantics></math></span></span>。"],["工业视觉复检","一条生产线刚换材料，缺陷率可能改变。即使相机和识别程序完全相同，报警产品中真正有缺陷的比例也会变化。","先保持检出率不变，把误报警率从 5% 降到 1%，观察预计误报警件数。再将缺陷率从 1% 升到 10%。比较两次变化，看看复检工作量由哪些量共同决定。"]]]
+const $=id=>document.getElementById(id),can=$('chart'),ctx=can.getContext('2d')
+const colors=['#1762cb','#df602e','#007e7c','#7258b8'], [B,O,G,V]=colors,N='#203c5b',grey='#627d98',light='#d9e5f0'
+const courses=['高等数学 A1','线性代数 A','概率论与数理统计 A'],keys=['calculus','linear','probability']
+const PI=Math.PI,{abs,max,min,round,sqrt,sin,cos,exp,log,pow}=Math
+let W,H,i=0,values=[],seed=1,frame=0,tip='',old=-1
+const hash=n=>'#'+keys[Math.floor(n/5)]+'-'+(n%5+1)
+const f=(x,n=3)=>Number(x.toFixed(n)).toString().replace('-','−'),percent=x=>f(100*x,2)+'%',small=x=>x===0?'0':abs(x)<.0001?x.toExponential(2).replace('e-','e−'):f(x,5)
+function rng(s){let t=s>>>0;return ()=>{t=(Math.imul(1664525,t)+1013904223)>>>0;return (t+.5)/4294967296}}
+function line(points,c=B,l=2,dash=[]){
+ if(!points.length)return
+ ctx.beginPath();points.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y))
+ ctx.strokeStyle=c;ctx.lineWidth=l;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
+}
+function poly(points,c,stroke=null){ctx.beginPath();for(let [x,y] of points)ctx.lineTo(x,y);ctx.closePath();ctx.fillStyle=c;ctx.fill();if(stroke){ctx.lineWidth=1;ctx.strokeStyle=stroke;ctx.stroke()}}
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function circle(x,y,r,c,stroke=null,ry=r){
+ ctx.beginPath();ctx.ellipse(x,y,max(0,r),max(0,ry),0,0,2*PI)
+ if(c){ctx.fillStyle=c;ctx.fill()}if(stroke){ctx.lineWidth=1.4;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function label(text,x,y,c=N,align='center',size=12,bold=false){
+ ctx.fillStyle=c;ctx.font=(bold?'600 ':'')+size+'px system-ui,"PingFang SC","Microsoft YaHei",sans-serif'
+ ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(text,x,y)
+}
+function arrow(x,y,u,v,c=B,l=2.5){
+ let angle=Math.atan2(v-y,u-x),r=min(10,Math.hypot(v-y,u-x)*.5)
+ line([[x,y],[u,v]],c,l)
+ poly([[u,v],[u-r*cos(angle-.42),v-r*sin(angle-.42)],[u-r*cos(angle+.42),v-r*sin(angle+.42)]],c)
+}
+function sample(a,b,n,fn){return Array.from({length:n+1},(_,k)=>fn(a+(b-a)*k/n,k))}
+function clip(x,y,w,h,draw){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();draw();ctx.restore()}
+function plot(l,r,b,t,opts={}){
+ const x0=opts.left??40,x1=opts.right??W-21,y0=opts.top??24,y1=opts.bottom??H-30
+ const sx=(x1-x0)/(r-l),sy=(y1-y0)/(t-b)
+ const X=x=>x0+(x-l)*sx,Y=y=>y1-(y-b)*sy,P=(x,y)=>[X(x),Y(y)]
+ function positions(a,z,n){
+   const d=(z-a)/n,s=10**Math.floor(Math.log10(d)),dx=s*([1,2,2.5,5,10].find(v=>v*s>=d)||10)
+   const v=[];for(let q=Math.ceil(a/dx);q<=Math.floor(z/dx);q++)v.push(q*dx)
+   return v
+ }
+ ;(opts.xt||positions(l,r,W<430?5:8)).forEach(x=>{line([[X(x),y0],[X(x),y1]],x===0?grey:light,1);label(f(x),X(x),y1+16,grey,'center',11)})
+ ;(opts.yt||positions(b,t,6)).forEach(y=>{line([[x0,Y(y)],[x1,Y(y)]],y===0?grey:light,1);label(f(y),x0-7,Y(y),grey,'right',11)})
+ if(opts.y)label(opts.y,x0,11,N,'left',11.5,true)
+ if(opts.x)label(opts.x,x1,11,grey,'right',11.5)
+ const draw=fn=>clip(x0,y0,x1-x0,y1-y0,fn)
+ const curve=(fn,c=B,da=[],a=l,z=r)=>draw(()=>line(sample(a,z,280,x=>P(x,fn(x))),c,2.5,da))
+ return {X,Y,P,sx,sy,curve,draw}
+}
+function plane(a){const h=(H-49)/2,w=(W-66)/2,m=a*w/h;return plot(-m,m,-a,a,{left:36,right:W-30,top:17,bottom:H-32})}
+function show(metrics,note){
+ $('metrics').innerHTML=metrics.map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')
+ $('readout').innerHTML='<b>观察</b>'+note
+ can.setAttribute('aria-label',lessons[i][1]+'。'+metrics.map(a=>a.join(' ')).join('，'))
+}
+function legend(...items){$('legend').innerHTML=items.map((x,k)=>'<span><i style="background:'+colors[k]+'"></i>'+x+'</span>').join('')}
+
+
+function taylor(x,n){
+ let term=x,t=term
+ for(let k=3;k<=n;k+=2){term*=-x*x/((k-1)*k);t+=term}
+ return t
+}
+function miniMatrix(a,b,c,d){
+ label('[ '+f(a,1)+' , '+f(b,1)+' ]',W-12,19,N,'right',12,true)
+ label('[ '+f(c,1)+' , '+f(d,1)+' ]',W-12,39,N,'right',12,true)
+}
+// Symmetric Jacobi eigensolver on AᵀA. Every component is (A v_j) v_jᵀ.
+const images=[]
+function decomposition(type){
+ if(images[type])return images[type]
+ const n=64,N=n*n,make=()=>new Float64Array(N),A=make(),T=make(),R=make()
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  let a=212-y*.67+20*sin(.04*x)
+  if((x-46)**2+(y-13)**2<61)a=255
+  if(type===0){
+   if(y>=43)a=140+26*sin(y*4+x*.28)
+   if(y<43&&y>29+7*sin(x*.16)+2*cos(x*.39))a=145
+   let c=12+19*(1-((x-32)/23)**2)
+   if(x>=9&&x<=55&&y>=c&&y<40&&x%3===0)a=80
+   if(abs(y-c)<.95||y>=38&&y<41)a=35
+   if((abs(x-9)<=1||abs(x-55)<=1)&&y>=9&&y<49)a=49
+  }else{
+   const h=[17,30,12,6,14,32,24,18][x>>3]
+   if(x%8!==7&&y>=h)a=x%8>=5?36:(y-h)%4>=2&&x%3!==0?214:71
+   if(y>52)a=90+30*sin(x*.23+y*2)
+  }
+  A[y*n+x]=a
+ }
+ for(let p=0;p<n;p++){
+  R[p*n+p]=1
+  for(let q=p;q<n;q++){
+   let v=0;for(let k=0;k<n;k++)v+=A[k*n+p]*A[k*n+q]
+   T[p*n+q]=T[q*n+p]=v
+  }
+ }
+ for(let sweep=0;sweep<35;sweep++){
+  let changed=false
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+   let a=T[p*n+p],b=T[q*n+q],u=T[p*n+q]
+   if(abs(u)<1e-7)continue
+   changed=true
+   let z=(b-a)/(2*u),t=(z>=0?1:-1)/(abs(z)+sqrt(1+z*z)),c=1/sqrt(1+t*t),s=t*c
+   T[p*n+p]=a-u*t;T[q*n+q]=b+u*t;T[p*n+q]=T[q*n+p]=0
+   for(let k=0;k<n;k++){
+    if(k!==p&&k!==q){
+     let ap=T[k*n+p],aq=T[k*n+q]
+     T[k*n+p]=T[p*n+k]=c*ap-s*aq
+     T[k*n+q]=T[q*n+k]=s*ap+c*aq
+    }
+    let vp=R[k*n+p],vq=R[k*n+q]
+    R[k*n+p]=c*vp-s*vq;R[k*n+q]=s*vp+c*vq
+   }
+  }
+  if(!changed)break
+ }
+ const order=Array.from({length:n},(_,i)=>i).sort((a,b)=>T[b*n+b]-T[a*n+a])
+ const sum=make(),stack=[],errs=[]
+ for(const j of order){
+  let e=0
+  for(let y=0;y<n;y++){
+   let aj=0
+   for(let x=0;x<n;x++)aj+=A[y*n+x]*R[x*n+j]
+   for(let x=0;x<n;x++){let k=y*n+x;sum[k]+=aj*R[x*n+j];e+=(A[k]-sum[k])**2}
+  }
+  stack.push(sum.slice());errs.push(sqrt(e/N))
+ }
+ return images[type]={A,stack,errs}
+}
+function picture(A,x,y,w){
+ const off=document.createElement('canvas');off.width=off.height=64
+ const g=off.getContext('2d'),d=g.createImageData(64,64)
+ for(let j=0;j<4096;j++){let k=4*j;d.data[k]=d.data[k+1]=d.data[k+2]=A[j];d.data[k+3]=255}
+ g.putImageData(d,0,0);ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(off,x,y,w,w);ctx.restore()
+}
+function paint(){
+ const [a,b,c,d]=values
+ ctx.clearRect(0,0,W,H)
+ const rand=rng(seed*61379+367),clamp=(v,l,r)=>min(r,max(l,v))
+ switch(i){
+ case 0:{
+  const m=taylor(b,a),{X,Y,P,curve,draw}=plot(-3.25,3.25,-1.6,1.6,{x:'x / 弧度',y:'函数值'})
+  curve(sin);curve(x=>taylor(x,a),O,[7,4])
+  draw(()=>{line([P(b,-1.6),P(b,1.6)],grey,1.3,[4,4]);circle(X(b),Y(sin(b)),5,B);circle(X(b),Y(m),3.8,O)})
+  let e=abs(m-sin(b))
+  legend('sin x','泰勒多项式')
+  show([['sin x',f(sin(b),5)],['多项式值',f(m,5)],['绝对误差',small(e)]],(abs(m)>1.6?'橙线已超出纵轴范围。':'')+'把角度移到 0 附近，再逐渐移向两端。同一阶近似在展开点附近更准确。切换到更高阶，比较同一位置的误差。')
+  break
+ }
+ case 1:{
+  const h=a/b,force=49*a*a,total=force*(1+(c-1)/b)
+  const {P,X,Y,sx,curve}=plot(0,a,0,10.5*a,{x:'水深 / m',y:'压强 / kPa',xt:[0,a/4,a/2,3*a/4,a]})
+  for(let j=0;j<b;j++){
+   const x=j*h,p=9.8*(j+c/2)*h
+   box(X(x),Y(p),sx*h-.25,Y(0)-Y(p),'#ee875055')
+   line([P(x,0),P(x,p),P(x+h,p),P(x+h,0)],O,b>35?.7:1.35)
+  }
+  curve(x=>9.8*x)
+  legend('压强随深度变化','分层近似')
+  show([['近似水压力 / kN',f(total,2)],['积分值 / kN',f(force,2)],['相对误差',percent(abs(total/force-1))]],'坝面宽 10 m。'+['层顶压强最低，矩形和偏小。','压强随水深线性增长，每层中点的压强恰好等于该层平均压强。','层底压强最高，矩形和偏大。'][c]+'试着把分层数加倍。')
+  break
+ }
+ case 2:{
+  const R=min(H*.34,W*.21),L=W-1.1*R-62,xx=x=>26+L*x,cy=H/2-3,r=x=>R*pow(x,a)
+  const cover=[...sample(0,1,100,x=>[xx(x),cy-r(x)]),...sample(1,0,100,x=>[xx(x),cy+r(x)])]
+  poly(cover,'#2e78ca20')
+  let sum=0
+  for(let j=0;j<b;j++){
+   const x=(j+.5)/b,rad=r(x)
+   sum+=pow(x,2*a)
+   const x0=xx(j/b),x1=xx((j+1)/b)
+   box(x0,cy-rad,x1-x0,rad*2,'#2174c236')
+   circle(x1,cy,.32*rad,'#9bceef55','#4892c2',rad)
+  }
+  for(let sign of [-1,1])line(sample(0,1,100,x=>[xx(x),cy+sign*r(x)]),B,2.5)
+  circle(xx(1),cy,.32*R,null,B,R)
+  let j=round(.7*(b-1)),x=(j+.5)/b
+  circle(xx(x),cy,.32*r(x),'#f5894655',O,r(x))
+  line([[10,cy],[W-12,cy]],grey,1,[5,3])
+  line([[xx(x),cy],[xx(x),cy-r(x)]],O,2)
+  label('r',xx(x)-8,cy-r(x)/2,O,'right',14,true)
+  label('旋转轴长 3 m',xx(.5),H-17,grey)
+  let v=PI*3/(2*a+1),ap=PI*3*sum/b
+  legend('旋转体轮廓','取中点的圆盘')
+  show([['圆盘和 / m³',f(ap,4)],['精确体积 / m³',f(v,4)],['绝对误差 / m³',small(abs(v-ap))]],'半径 r=(x/3)ᵖ，末端半径为 1 m。取 p=0.5 时，截面积与 x 成正比，中点法即使只分两段也准确。图为轴向示意。')
+  break
+ }
+ case 3:{
+  let v=t=>a/b*(1-exp(-b*t)),s=t=>(a*t-v(t))/b
+  const {X,Y,P,curve}=plot(0,8,0,1.18*v(8),{x:'时间 / s',y:'速度 / (m/s)',top:52})
+  poly([...sample(0,c,100,x=>P(x,v(x))),P(c,0),P(0,0)],'#1463c522')
+  curve(v);line([P(c,0),P(c,v(c))],O,1.6,[4,4]);circle(X(c),Y(v(c)),5,O)
+  const u=X(0)+10+(X(8)-X(0)-20)*s(c)/s(8)
+  line([[X(0),28],[X(8),28]],grey,1);box(u-10,14,20,9,O);box(u-5,9,9,5,N);circle(u-6,24,3.5,N);circle(u+6,24,3.5,N)
+  legend('速度曲线与位移面积','当前时刻与位置')
+  show([['速度 / (m/s)',f(v(c),2)],['位移 / m',f(s(c),2)],['极限速度 / (m/s)',f(a/b,2)]],'运动从静止开始。蓝色面积是到当前时刻的位移，车标按 8 秒总路程归一化。只改变阻力系数，观察速度曲线怎样逐渐变平。')
+  break
+ }
+ case 4:{
+  let y=x=>a*x*x/100,q=2*a*b/100,R=50*pow(1+q*q,1.5)/a
+  const w=W/2,h=H*.77,s=min(W/153,H/122),P=(x,z)=>[w+s*x,h-s*z],pt=P(b,y(b)),cy=y(b)+(1+q*q)*50/a,cx=b-q*(1+q*q)*50/a
+  for(let j=-3;j<=3;j++){line([P(20*j,-18),P(20*j,87)],light,1);line([P(-72,20*j),P(72,20*j)],light,1)}
+  const road=sample(-72,72,240,x=>P(x,y(x)))
+  line(road,'#b6cce5',14);line(road,B,2.2,[7,3])
+  const center=P(cx,cy)
+  circle(...center,R*s,null,O);line([center,pt],O,1.5,[4,4]);circle(...center,4,O)
+  line([P(b-24,y(b)-24*q),P(b+24,y(b)+24*q)],G,2.2);circle(...pt,5,N)
+  label('每格 20 m',10,H-13,grey,'left')
+  legend('道路中心线','密切圆','切线')
+  show([['切线斜率',f(q)],['曲率 / m⁻¹',f(1/R,5)],['局部半径 / m',f(R,1)]],'圆与曲线在标记点有相同的切线和曲率。越靠近顶点，半径越小，弯道越急。半径很大时，圆心会移出图外。')
+  break
+ }
+ case 5:{
+  const {X,Y,P,draw}=plane(4.7),t=(x,y)=>P(a*x+b*y,c*x+d*y),D=a*d-b*c
+  draw(()=>{
+   for(let k=-8;k<=8;k++){line([t(k,-8),t(k,8)],'#75a5d366',1);line([t(-8,k),t(8,k)],'#75a5d366',1)}
+   line([[0,Y(0)],[W,Y(0)]],grey,1);line([[X(0),0],[X(0),H]],grey,1)
+   poly([P(0,0),P(1,0),P(1,1),P(0,1)],'#00847920',G)
+   poly([P(0,0),t(1,0),t(1,1),t(0,1)],'#2167c933',B)
+   arrow(...P(0,0),...t(1,0),B);arrow(...P(0,0),...t(0,1),O)
+  })
+  miniMatrix(a,b,c,d)
+  legend('第一列','第二列','原单位正方形')
+  show([['行列式',f(D,2)],['面积倍率',f(abs(D),2)],['方向',abs(D)<1e-8?'降维':D<0?'翻转':'保持']],abs(D)<1e-8?'两列线性相关，原来的平面被压到直线或一点上。':'两支箭头是标准基的像。只调右上角的 b，观察剪切。把一列变号，比较方向与面积。')
+  break
+ }
+ case 6:{
+  const freq=sqrt(a+2*b*c),X=t=>cos(freq*t),sign=c?-1:1
+  let by=H*.48
+  const p=W*.29,q=W*.71,x=p+17*X(d),y=q+17*sign*X(d),h=38,w=min(27,W*.065)
+  for(let [u,v] of [[p,x],[q,y]]){
+   poly([[u-w,by],[v-w,h],[v+w,h],[u+w,by]],'#c3def6',B)
+   for(let j=1;j<6;j++){let r=j/6,t=v+(u-v)*r;line([[t-w,h+(by-h)*r],[t+w,h+(by-h)*r]],B,1)}
+   line([[v-w,h],[u+w,by]],B,1.3);line([[v+w,h],[u-w,by]],B,1.3)
+   circle(v,h,6,O);line([[u,by],[u,h-12]],grey,1,[4,4])
+  }
+  line([[32,by],[W-32,by]],N,2)
+  line(sample(0,1,32,(t,j)=>[x+(y-x)*t,h+(j%2?(j%4===1?-6:6):0)]),G,1.75)
+  label(c?'反向振动':'同向振动',W/2,15,N,'center',12,true)
+  const {P,curve}=plot(0,8,-1.3,1.3,{top:by+15,yt:[-1,0,1]})
+  curve(X);curve(t=>sign*X(t),O,[5,4]);line([P(d,-1.3),P(d,1.3)],grey,1);circle(...P(d,sign*X(d)),4,O)
+  legend('左楼位移','右楼位移','连接弹簧')
+  show([['特征值 / s⁻²',f(freq**2)],['角频率 / (rad/s)',f(freq,2)],['周期 / s',f(2*PI/freq,2)]],c?'两座楼反向移动，连接弹簧会伸缩。增加连接刚度，比较 8 秒内完成的振动次数。':'两座楼同向等幅移动，连接弹簧长度不变，两条曲线重合。此时调节连接刚度不会改变频率。')
+  break
+ }
+ case 7:{
+  let {A,stack,errs}=decomposition(b),w=Math.floor(min(H-65,(W-43)/2)),y=(H-w)/2+4
+  for(let j=0;j<2;j++){
+   let x=round((W-w*2-17)/2+j*(w+17));picture(j?stack[a-1]:A,x,y,w)
+   label(j?'保留 '+a+' 项':'原始灰度图',x+w/2,y-18,j?O:B,'center',13,true)
+   label(j?129*a+' 个数值':'64 × 64',x+w/2,y+w+16,grey)
+  }
+  legend('原始矩阵','低秩近似')
+  show([['原图参数量',4096],['存储量占比',percent(129*a/4096)],['灰度均方根误差',f(errs[a-1],2)]],'每项保存两个长度 64 的向量和一个奇异值。'+(a*129>=4096?'此时存储参数已多于原图。':'观察楼窗、吊索等细节随项数增加逐渐恢复。')+'误差按显示前的浮点矩阵计算，参数数目不等于文件字节数。')
+  break
+ }
+ case 8:{
+  let pts=[-2,-1,0,1,2].map((x,k)=>[x,[-1.2,.3,1.4,2.6,3.5+a][k]])
+  const m=pts.reduce((s,[,y])=>s+y,0)/5,beta=pts.reduce((s,[x,y])=>s+x*y,0)/10
+  const {P,curve}=plot(-2.6,2.6,-5,8,{xt:[-2,-1,0,1,2],y:'测量值',x:'自变量 x'})
+  let ss=0;for(const [x,y] of pts){let fy=m+b*x;line([P(x,y),P(x,fy)],O,2.2);ss+=(y-fy)**2}
+  curve(x=>m+b*x);curve(x=>m+beta*x,G,[5,5]);for(const [x,y] of pts)circle(...P(x,y),4.5,N)
+  legend('当前直线','竖向残差','最小二乘直线')
+  show([['当前斜率',f(b)],['最优斜率',f(beta)],['残差平方和',f(ss,3)]],'两条线都经过样本中心。最小残差平方和为 '+f(max(0,ss-10*(b-beta)**2),3)+'。改变最右点的偏移量，看一个偏离较大的观测如何影响整条拟合线。')
+  break
+ }
+ case 9:{
+  let u=cos(a*PI/180),v=sin(a*PI/180),k=b*u+c*v,x=u*k,y=v*k
+  const {P,draw}=plane(6.1)
+  draw(()=>{
+   line([P(-20*u,-20*v),P(20*u,20*v)],grey,1.5)
+   arrow(...P(0,0),...P(b,c),B);line([P(x,y),P(b,c)],O,2,[5,4]);arrow(...P(0,0),...P(x,y),G)
+   circle(...P(x,y),3.4,G);circle(...P(b,c),4,B)
+  })
+  legend('原向量','垂直残差','投影向量')
+  show([['投影横坐标',f(x,2)],['投影纵坐标',f(y,2)],['到直线的距离',f(Math.hypot(x-b,y-c),3)]],'投影沿直线，残差与直线垂直。调整方向角，让直线经过向量的终点，此时距离等于零。')
+  break
+ }
+
+
+ case 10:{
+  const {P,draw}=plot(0,b,0,1,{y:'累计频率',x:'试验次数',left:34,right:W-23,xt:[0,b/4,b/2,3*b/4,b],yt:[0,.25,.5,.75,1]})
+  let series=[],n=0
+  for(let j=1;j<=b;j++){n+=+(rand()<a);series.push(P(j,n/j))}
+  draw(()=>{line(series,B,1.6);line([P(0,a),P(b,a)],O,2,[6,3])});circle(...P(b,n/b),3.5,B)
+  legend('累计成功频率','真实概率 p')
+  show([['成功次数',n],['样本频率',percent(n/b)],['绝对偏差',f(abs(n/b-a),4)]],'改变试验次数时保留同一条样本路径的开头。长期频率通常逐渐稳定，某一次多做试验仍可能暂时离真实概率更远。')
+  break
+ }
+ case 11:{
+  const bins=32,width=.25,counts=Array(bins).fill(0)
+  let sum=0,sum2=0,out=0
+  for(let j=0;j<b;j++){
+   let v=0;for(let k=0;k<a;k++)v-=log(rand())
+   const z=(v-a)/sqrt(a),bin=Math.floor((z+4)/width)
+   sum+=z;sum2+=z*z;if(bin>=0&&bin<bins)counts[bin]++;else out++
+  }
+  const dens=counts.map(n=>n/(b*width))
+  const {P,X,Y,sx,curve}=plot(-4,4,0,max(.53,...dens)*1.06,{y:'概率密度',x:'标准化均值 z',xt:[-4,-2,0,2,4]})
+  dens.forEach((y,j)=>box(X(-4+j*width),Y(y),width*sx-1,Y(0)-Y(y),'#4e90dcbc'))
+  curve(x=>exp(-x*x/2)/sqrt(2*PI),O)
+  legend('标准化均值直方图','标准正态密度')
+  show([['模拟均值',f(sum/b,3)],['模拟标准差',f(sqrt(sum2/b-(sum/b)**2),3)],['图外组数',out]],'每组取 n 个独立的指数分布样本，横轴是标准化后的组均值，均值和标准差使用所有组计算。增大 n，比较右偏尾部与正态曲线的差别。')
+  break
+ }
+ case 12:{
+  const w=min(H-35,W-40),L=(W-w)/2,t=(H-w)/2
+  box(L,t,w,w,'#fff3ed');circle(W/2,H/2,w/2,'#e3efff',B)
+  let n=0,r=a>4000?1.15:a>1200?1.65:2.2
+  for(let j=0;j<a;j++){
+   let x=2*rand()-1,y=2*rand()-1,ok=x*x+y*y<=1
+   n+=+ok;box(W/2+x*w/2-r/2,H/2+y*w/2-r/2,r,r,ok?'#1158bea8':'#cf4f24bf')
+  }
+  line([[L,t],[L+w,t],[L+w,t+w],[L,t+w],[L,t]],N,1.25)
+  legend('落在圆内','落在圆外')
+  show([['圆内点数',n],['π 的估计值',f(4*n/a,5)],['绝对误差',small(abs(4*n/a-PI))]],'正方形边长为 2，内切圆半径为 1。多次重新撒点，比较点数增加前后的误差波动。样本量扩大到四倍时，估计量的标准差约减半。')
+  break
+ }
+ case 13:{
+  const z=[1.644853627,1.959963985,2.575829304][b],level=[90,95,99][b],h=z/sqrt(a)
+  const {X,Y,P,draw}=plot(-2.9,2.9,0,c,{xt:[-2,-1,0,1,2],yt:[],left:20,right:W-20,y:'每行一次抽样',x:'总体均值 μ = 0'})
+  let hits=0
+  draw(()=>{
+   for(let j=0;j<c;j++){
+    const y=j+.5,v=sqrt(-2*log(rand()))*cos(2*PI*rand())/sqrt(a),ok=abs(v)<=h
+    hits+=+ok
+    line([P(v-h,y),P(v+h,y)],ok?B:O,c>55?1.45:2)
+    if(c<=55)circle(X(v),Y(y),1.8,ok?B:O)
+   }
+   line([P(0,0),P(0,c)],G,1.8,[6,4])
+  })
+  legend('覆盖真值','未覆盖','真实均值')
+  show([['区间长度',f(2*h)],['覆盖次数',hits+' / '+c],['本次覆盖率',percent(hits/c)]],'总体服从标准正态分布。'+level+'% 是这一构造法的长期覆盖率。改变样本量时复用同一批标准化误差，区间变窄，覆盖次数保持不变。点“重新抽样”观察波动。')
+  break
+ }
+ case 14:{
+  const good=a*b,bad=(1-a)*c,ratio=good/(good+bad)
+  const w=W-52,x=26,h=H*.17,y=H*.22,t=H*.66,u=x+w*good,v=x+w*(good+bad),r=x+w*ratio
+  label('全部产品 · 10 000 件的期望构成',x,y-24,N,'left',13,true)
+  box(x,y,w,h,'#dce7f2');box(x,y,w*good,h,B);box(u,y,w*bad,h,O)
+  label('未报警',v+(w-(v-x))/2,y+h/2,grey)
+  poly([[x,y+h],[u,y+h],[r,t],[x,t]],'#1762cb22')
+  poly([[u,y+h],[v,y+h],[x+w,t],[r,t]],'#df602e25')
+  box(x,t,w*ratio,h,B);box(r,t,w*(1-ratio),h,O)
+  if(w*ratio>60)label(percent(ratio),x+w*ratio/2,t+h/2,'#fff','center',12,true)
+  if(w*(1-ratio)>60)label(percent(1-ratio),r+w*(1-ratio)/2,t+h/2,'#fff','center',12,true)
+  label('只看报警产品 · 放大到整条',x,t+h+23,N,'left',13,true)
+  legend('缺陷且报警','正常却报警')
+  show([['预计真报警',f(good*10000,1)],['预计误报警',f(bad*10000,1)],['报警后缺陷率',percent(ratio)]],'先比较真报警与误报警的数量，再看下方的比例。即使检出率较高，若缺陷本来就少，正常产品造成的误报警也可能更多。')
+  break
+ }
+ }
+}
+function resize(){
+ const r=can.getBoundingClientRect(),dpr=min(window.devicePixelRatio||1,2)
+ W=r.width;H=r.height
+ if(W<=0||H<=0)return
+ can.width=round(W*dpr);can.height=round(H*dpr)
+ ctx.setTransform(dpr,0,0,dpr,0,0);paint()
+}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=0;if($('play'))$('play').textContent='播放运动'}
+function refresh(){
+ const controls=lessons[i][3]
+ controls.forEach(([name,l,r,step,start,unit],k)=>{
+  if(Array.isArray(l)){
+   for(const button of $('g'+k).children)button.setAttribute('aria-pressed',String(+button.dataset.value===values[k]))
+  }else{
+   const input=$('v'+k),text=unit==='%'?percent(values[k]):f(values[k])+((unit||'')?' '+unit:'')
+   input.value=values[k];input.setAttribute('aria-valuetext',text);$('o'+k).textContent=text
+  }
+ })
+}
+function act(){
+ if(frame)return stop()
+ if(i===3||i===6){
+   const start=performance.now(),k=values.length-1,t=values[k]===8?0:values[k]
+   $('play').textContent='暂停运动'
+   function tick(now){
+    values[k]=min(8,round((t+(now-start)/1000)*20)/20)
+    refresh();paint()
+    if(values[k]<8)frame=requestAnimationFrame(tick);else stop()
+   }
+   frame=requestAnimationFrame(tick)
+ }else if(i===8){
+   values[1]=round((1.17+values[0]*.2)*100)/100;refresh();paint()
+ }else{seed++;paint()}
+}
+function select(n,reset=false){
+ stop();i=n;seed=1
+ const [short,title,question,controls,ex,app]=lessons[n]
+ const j=Math.floor(n/5)
+ $('courses').innerHTML=courses.map((x,k)=>'<a href="#'+keys[k]+'" '+(k===j?'aria-current="page"':'')+'>'+x+'<small>5 项</small></a>').join('')
+ $('choices').innerHTML=lessons.slice(5*j,5*j+5).map(([name],k)=>'<a href="'+hash(j*5+k)+'" '+(n%5===k?'aria-current="true"':'')+'><b>0'+(k+1)+'</b>'+name+'</a>').join('')
+ $('title').textContent=title;$('question').textContent=question
+ $('mark').textContent='LAB　'+String(i+1).padStart(2,'0')+' / 15'
+ document.title=short+' · 数学实验室 · 惟楚有数'
+ values=controls.map(x=>x[4])
+ $('sliders').innerHTML=controls.map(([name,l,r,step,start],k)=>Array.isArray(l)?
+ '<div role="group" aria-label="'+name+'" id="g'+k+'" class="pick">'+l.map((v,w)=>'<button data-value="'+w+'">'+v+'</button>').join('')+'</div>':
+ '<label class="field" for="v'+k+'"><span>'+name+'<output id="o'+k+'" for="v'+k+'"></output></span><input aria-label="'+name+'" type="range" id="v'+k+'" min="'+l+'" max="'+r+'" step="'+step+'"></label>').join('')
+ controls.forEach(([name,l],k)=>{
+   if(Array.isArray(l))$('g'+k).onclick=e=>{if(!e.target.matches('button'))return;stop();values[k]=+e.target.dataset.value;refresh();paint()}
+   else $('v'+k).oninput=e=>{stop();values[k]=+e.target.value;refresh();paint()}
+ })
+ const action=({3:'播放运动',6:'播放运动',8:'匹配最优斜率',10:'重新试验',11:'重新抽样',12:'重新撒点',13:'重新抽样'})[i]
+ $('buttons').innerHTML=action?'<button id="play">'+action+'</button>':''
+ if(action)$('play').onclick=act
+ function text(tag,[h,...lines]){return '<div class="tag">'+tag+'</div><h3>'+h+'</h3>'+lines.map(p=>'<p>'+p+'</p>').join('')}
+ $('example').innerHTML=text('引例与推导',ex);$('use').innerHTML=text('走进实践',app)
+ const prev=(i+14)%15,next=(i+1)%15
+ $('next').innerHTML='<a href="'+hash(prev)+'">← '+lessons[prev][0]+'</a><a href="'+hash(next)+'">'+lessons[next][0]+' →</a>'
+ refresh();resize()
+ if(old>=0&&!reset&&window.scrollY>document.querySelector('nav').offsetTop)document.querySelector('nav').scrollIntoView()
+ old=n
+}
+function route(){
+ const [,course,num]=location.hash.match(/^#(calculus|linear|probability)(?:-([1-5]))?$/)||['','calculus','1']
+ select(keys.indexOf(course)*5+(+(num||1)-1))
+}
+$('reset').onclick=()=>select(i,true)
+addEventListener('hashchange',route);addEventListener('resize',resize)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+route()
+if(window.ResizeObserver)new ResizeObserver(resize).observe(can)
+</script>
+<script>
+(function () {
+  if (location.origin !== 'https://weichuyoushu.github.io') return;
+  var beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', JSON.stringify({token: '2e7ba33ce88e47fdaf8c54f02ea1107c',spa:false}));
+  document.head.appendChild(beacon);
+})();
+</script>
+</body></html>
