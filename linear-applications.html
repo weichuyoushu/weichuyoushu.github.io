@@ -1226,6 +1226,7 @@ $('pause').hidden=$('slide').hidden=true
 let play=false,v=0,lab,stage=0,progress=0,auto=false,hold=0,experiment=0
 const titles=['工程问题','提取变量','建立模型','动手求解','回到工程'],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function lesson(i){
+queueMicrotask(()=>wyReturn(i))
 if(i!==1)return guidedLesson(i)
 reader.classList.remove('guided');gAuto=gPlay=false;
 candidate=1;current=i;let d=data[i];lab=d[11];experiment=Number(d[22]);auto=false
@@ -3027,4 +3028,30 @@ if(location.hash==="#soft-svm")openSoft();if(location.hash==="#scan-training")op
   beacon.setAttribute('data-cf-beacon', JSON.stringify({token: '2e7ba33ce88e47fdaf8c54f02ea1107c',spa:false}));
   document.head.appendChild(beacon);
 })();
+</script><style>.wyLabLink{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:9px 16px;background:#ecf4f9;color:#164778;font:600 14px/1.6 system-ui}.wyLabLink a{color:#164778;font-weight:700;text-decoration:underline;text-underline-offset:3px}.wyLabLink a:hover{color:#8b3f1a}</style><script>const wyExperiments={"2":[["prob",0,"从结果反推来源"],["prob",5,"先提出假设，再衡量证据"]],"3":[["la",0,"从面积理解行列式"]],"6":[["calc",1,"局部线性化"]],"7":[["prob",4,"分清重复测量与独立信息"]],"8":[["calc",2,"分割、求和与还原"]],"9":[["calc",0,"在相消后找主项"]],"10":[["calc",4,"从变化规律恢复初值问题"],["la",5,"用矩阵记录递推"]],"12":[["calc",3,"从量纲找到微元"]],"15":[["la",1,"把逆运算倒过来做"],["prob",2,"从事件画出积分区域"]],"16":[["la",4,"寻找不变的方向"],["prob",1,"从取值范围反推分布"]],"18":[["calc",5,"构造辅助函数"],["la",3,"从消元看相容性"]],"19":[["la",2,"换一组基描述同一向量"]],"20":[["prob",3,"把方差看作方向上的分散程度"]],"22":[["la",7,"沿不同方向判断正定性"]],"23":[["la",6,"借内积检查变换"]]}
+const wyCourses={calc:['高数 A1','高数1A2026.html'],la:['线代 A','线性代数A2026.html'],prob:['概率统计 A','概率统计A2026.html']}
+function wyReturn(i){
+ if(!wyExperiments[i]||!reader.open||current!==i)return
+ const entry=reader.querySelector('.bar')
+ if(!entry||reader.querySelector('.wyLabLink'))return
+ const incoming=location.hash.split('-')[2]
+ const score=x=>x[0]===incoming?(x[1]===Number(location.hash.split("-")[3])?2:1):0
+ const targets=wyExperiments[i].slice().sort((a,b)=>score(b)-score(a))
+ const block=document.createElement('div')
+ block.className='wyLabLink'
+ for(const [id,n,t] of targets){
+   const a=document.createElement('a')
+   a.href=wyCourses[id][1]+'#study-case-'+n
+   a.textContent='← '+wyCourses[id][0]+' · '+t
+   block.appendChild(a)
+ }
+ entry.after(block)
+}
+function wyJump(){
+ const m=location.hash.match(/^#lesson-(\d{1,2})-(calc|la|prob)-(\d)$/)
+ if(m&&wyExperiments[+m[1]]?.some(a=>a[0]===m[2]&&a[1]===+m[3]))lesson(+m[1])
+}
+new MutationObserver(()=>{if(reader.open)wyReturn(current)}).observe(reader,{childList:true})
+window.addEventListener('hashchange',wyJump)
+wyJump()
 </script></html>
